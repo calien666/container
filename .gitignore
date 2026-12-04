@@ -16,3 +16,9 @@ Build/acceptance_tests/composer.lock
 Build/acceptance_tests/vendor
 Build/acceptance_tests/b13-container
 Build/acceptance_tests/public
+# Local TYPO3 instance and Playwright (documentation images)
+/Build/ddev/
+/node_modules/
+/Tests/playwright/.auth/
+/test-results/
+/playwright-report/
