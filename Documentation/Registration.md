@@ -29,6 +29,10 @@ This example registers a two-column container with a full-width header row:
 
 The grid configuration is a list of rows, each row a list of columns. Every column needs a `name` and a `colPos` that is unique within the container. `colspan` works like in backend layouts.
 
+In the page module the container shows this grid. EXT:container_example, where the screenshot comes from, also limits "right side" to one element (`maxitems`), so that column has no "Create new content" button once it holds one:
+
+![The backend preview of a single "2 Column Container With Header" element: the container's header bar on top, below it the grid with the column names "header", "left side" and "right side", each holding the content element placed in it: "What we do for you", "Planning" and "Support".](Images/container-backend-preview.png)
+
 ## What the registry does
 
 - adds the CType to the content type select field
@@ -36,6 +40,10 @@ The grid configuration is a list of rows, each row a list of columns. Every colu
 - adds the Page TSconfig for the New Content Element Wizard
 - sets `showitem` for the CType (`header`)
 - stores the configuration in `$GLOBALS['TCA']['tt_content']['containerConfiguration'][<CType>]` for further use
+
+The wizard entry is what an editor sees first. By default every container lands on a tab of its own, "Container"; `setGroup` moves it to another tab, `setRegisterInNewContentElementWizard(false)` hides it:
+
+![The "New Page Content" wizard of the TYPO3 backend on its "Container" tab, next to the tabs "Typical page content", "Lists", "Menu" and "Special elements". The tab lists the two containers registered by EXT:container_example, "2 Column Container With Header" and "2 Column", each with its icon, label and description.](Images/new-content-element-wizard.png)
 
 ## Column restrictions
 
@@ -45,21 +53,26 @@ With EXT:content_defender installed, each column accepts `allowed`, `disallowed`
 
 All setters return the configuration object, so calls can be chained.
 
-| Method | Description | Parameter | Default |
-| --- | --- | --- | --- |
-| `setIcon` | Icon file or existing icon identifier | `string $icon` | `EXT:container/Resources/Public/Icons/Extension.svg` |
-| `setDescription` | Description shown in the New Content Element Wizard | `string $description` | constructor argument |
-| `setBackendTemplate` | Template for the backend preview | `?string $backendTemplate` | `EXT:container/Resources/Private/Templates/Container.html` |
-| `disableBackendTemplate` | Disables the backend template for this CType, shortcut for `setBackendTemplate(null)`. Use it when another preview mechanism renders the element | none | none |
-| `setGridTemplate` | Template for the grid | `string $gridTemplate` | `EXT:container/Resources/Private/Templates/Grid.html` |
-| `setGridPartialPaths` / `addGridPartialPath` | Partial root paths for the grid | `array $gridPartialPaths` / `string $gridPartialPath` | `['EXT:backend/Resources/Private/Partials/', 'EXT:container/Resources/Private/Partials/']` |
-| `setGridLayoutPaths` / `addGridLayoutPath` | Layout root paths for the grid | `array $gridLayoutPaths` / `string $gridLayoutPath` | `[]` |
-| `setSaveAndCloseInNewContentElementWizard` | Save and close directly from the New Content Element Wizard | `bool` | `true` |
-| `setRegisterInNewContentElementWizard` | Show the container in the New Content Element Wizard | `bool` | `true` |
-| `setGroup` | Group used as optgroup in the CType select and as tab in the New Content Element Wizard | `string $group` | `container` |
-| `setRelativeToField` | Insert the CType item relative to an existing item | `string $relativeToField` | `''` |
-| `setRelativePosition` | `before`, `after` or `replace`, used with `setRelativeToField` | `string $relativePosition` | `''` |
-| `setDefaultValues` | Default values for the New Content Element Wizard item | `array $defaultValues` | `[]` |
+| Method | What It Does | Default |
+| --- | --- | --- |
+| `setIcon(string)` | Icon file or existing icon identifier | `Extension.svg` of EXT:container |
+| `setDescription(string)` | Description shown in the New Content Element Wizard | constructor argument |
+| `setBackendTemplate(?string)` | Template for the backend preview | `Container.html` |
+| `disableBackendTemplate()` | No backend template for this CType, short for `setBackendTemplate(null)`. Use it when another preview mechanism renders the element | — |
+| `setGridTemplate(string)` | Template for the grid | `Grid.html` |
+| `setGridPartialPaths(array)`, `addGridPartialPath(string)` | Partial root paths for the grid | the partials of EXT:backend and EXT:container |
+| `setGridLayoutPaths(array)`, `addGridLayoutPath(string)` | Layout root paths for the grid | `[]` |
+| `setSaveAndCloseInNewContentElementWizard(bool)` | Save and close directly from the New Content Element Wizard | `true` |
+| `setRegisterInNewContentElementWizard(bool)` | Show the container in the New Content Element Wizard | `true` |
+| `setGroup(string)` | Group used as optgroup in the CType select and as tab in the New Content Element Wizard | `container` |
+| `setRelativeToField(string)` | Insert the CType item relative to an existing item | `''` |
+| `setRelativePosition(string)` | `before`, `after` or `replace`, used with `setRelativeToField` | `''` |
+| `setDefaultValues(array)` | Default values for the New Content Element Wizard item | `[]` |
+
+The default templates live in `EXT:container/Resources/Private/Templates/`, the
+default icon in `EXT:container/Resources/Public/Icons/`, and the default partial
+root paths are `EXT:backend/Resources/Private/Partials/` and
+`EXT:container/Resources/Private/Partials/`.
 
 ## Icons shipped with Container
 

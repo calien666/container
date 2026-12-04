@@ -13,17 +13,33 @@ There are no predefined containers. You build exactly the grids a project needs.
 - Frontend rendering through a data processor and Fluid templates
 - Console commands to check and repair container data
 
-## Chapters
+## Contents
 
-1. [Why Container](Introduction.md)
-2. [Installation](Installation.md)
-3. [Registering a container](Registration.md)
-4. [Frontend rendering with ContainerProcessor](FrontendRendering.md)
-5. [Frontend rendering with ContentAreaProcessor (TYPO3 v14+)](ContentAreaProcessor.md)
-6. [PSR-14 events](Events.md)
-7. [How it works](Concepts.md)
-8. [Migrating to Container](Migration.md)
-9. [Console commands](ConsoleCommands.md)
-10. [Tests and coding guidelines](Development.md)
+| Chapter | What It Covers |
+|---|---|
+| [Why Container](Introduction.md) | The design goals, and what the extension deliberately leaves out |
+| [Installation](Installation.md) | Composer install, a first container, EXT:content_defender |
+| [Registering a Container](Registration.md) | The registry call, column restrictions, every configuration setter |
+| [Frontend Rendering with ContainerProcessor](FrontendRendering.md) | TypoScript, processor options and the Fluid template |
+| [Frontend Rendering with ContentAreaProcessor](ContentAreaProcessor.md) | The same with the content areas of TYPO3 v14 |
+| [PSR-14 Events](Events.md) | Changing the configuration and the backend preview |
+| [How It Works](Concepts.md) | CTypes, `colPos` values, page module, translations |
+| [Migrating to Container](Migration.md) | How children are stored, for migrations from other grid extensions |
+| [Console Commands](ConsoleCommands.md) | Checking and repairing container data |
+| [Tests and Coding Guidelines](Development.md) | Running the test suites, contributing |
 
 A complete minimal example lives in [EXT:container_example](https://github.com/b13/container-example).
+
+## Where to Start
+
+**New to Container?** Read [Installation](Installation.md), then
+[Registering a Container](Registration.md): one registry call and one Fluid
+template are all a first container needs.
+
+**Coming from another grid extension?** [How It Works](Concepts.md) explains
+how containers store their children, and
+[Migrating to Container](Migration.md) lists what a migration has to write.
+
+**Upgrading to TYPO3 v14?** Look at
+[Frontend Rendering with ContentAreaProcessor](ContentAreaProcessor.md) before
+you touch your templates.
