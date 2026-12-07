@@ -40,7 +40,7 @@ Then add TypoScript and a Fluid template for the frontend. A complete example: [
 
 ## Documentation
 
-The full documentation is in [`Documentation/`](Documentation/Index.md) and on [b13.com](https://b13.com/?utm_source=container&utm_medium=readme) <!-- TODO: Doku-URL auf b13.com eintragen -->:
+The full documentation is in [`Documentation/`](Documentation/Index.md) and on [b13.com](https://b13.com/typo3-extensions/container/documentation?utm_source=container&utm_medium=readme):
 registration and configuration reference, frontend rendering, PSR-14 events, migration from other grid extensions and console commands.
 
 ## Credits
