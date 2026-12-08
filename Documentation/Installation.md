@@ -16,4 +16,4 @@ Container ships no containers of its own. After installing, add your first conta
 
 ## Optional: EXT:content_defender
 
-With [EXT:content_defender](https://extensions.typo3.org/extension/content_defender) installed, you can restrict each container column with `allowed`, `disallowed` and `maxitems`.
+On TYPO3 v13, column restrictions need [EXT:content_defender](https://extensions.typo3.org/extension/content_defender). On TYPO3 v14, TYPO3 Core handles allowed and disallowed content types itself; EXT:content_defender is then only needed to enforce `maxitems` when saving, copying and moving. See [Registering a container](Registration.md).

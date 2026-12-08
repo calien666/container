@@ -47,7 +47,19 @@ The wizard entry is what an editor sees first. By default every container lands 
 
 ## Column restrictions
 
-With EXT:content_defender installed, each column accepts `allowed`, `disallowed` and `maxitems`, as `header` does with `allowed` in the example above.
+A column can limit which content types editors add to it. How you write the restriction depends on the TYPO3 version.
+
+**TYPO3 v14:** use `allowedContentTypes` and `disallowedContentTypes`, each a comma-separated list of CTypes. TYPO3 Core checks them, no further extension is needed. In the page module, a type that is not allowed in a column is marked as such.
+
+```php
+['name' => 'header', 'colPos' => 200, 'colspan' => 2, 'allowedContentTypes' => 'header, textmedia'],
+```
+
+**TYPO3 v13:** restrictions need [EXT:content_defender](https://extensions.typo3.org/extension/content_defender). Use `allowed` and `disallowed`, as `header` does in the example above. On TYPO3 v14 these keys still work but trigger a deprecation notice. A project that runs on both versions can set both pairs of keys.
+
+**Maximum number of elements:** `maxitems` limits how many elements a column holds. Once the limit is reached, the page module no longer shows the "Create new content" button in that column. Saving, copying and moving are only checked against the limit when EXT:content_defender is installed.
+
+Restrictions can also be changed later in a listener for `BeforeContainerConfigurationIsAppliedEvent`, see [PSR-14 events](Events.md).
 
 ## ContainerConfiguration reference
 

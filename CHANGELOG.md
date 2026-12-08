@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Documentation
 - **The manual moved from the README into `Documentation/`,** split into chapters with screenshots. It is also published on [b13.com](https://b13.com/typo3-extensions/container/documentation?utm_source=readme&utm_medium=referral&utm_campaign=container).
 - **This changelog** covers all releases since 3.0.0.
+- **Column restrictions for TYPO3 v14** (`allowedContentTypes`, `disallowedContentTypes`) are documented next to the EXT:content_defender syntax for v13.
 - **Updated README links and credits.**
 
 ## [4.1.3] — 2026-12-02

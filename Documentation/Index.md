@@ -9,7 +9,7 @@ There are no predefined containers. You build exactly the grids a project needs.
 - Containers as custom TYPO3 content elements, each with its own CType
 - Multilanguage support, connected and free mode (mixed mode is not supported)
 - Workspaces support
-- Column restrictions (allowed and disallowed content types, maximum items) when EXT:content_defender is installed
+- Column restrictions: allowed and disallowed content types (TYPO3 Core on v14, EXT:content_defender on v13) and a maximum number of elements
 - Frontend rendering through a data processor and Fluid templates
 - Console commands to check and repair container data
 

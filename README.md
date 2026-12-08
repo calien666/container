@@ -8,7 +8,7 @@
 Container adds nested content elements ("containers" or "grids") to TYPO3. Each container is its own content type with its own columns, registered with one PHP call and rendered with Fluid. There are no predefined containers: you build exactly the grids your project needs.
 
 - Supports multilanguage (connected and free mode) and workspaces
-- Column restrictions with EXT:content_defender
+- Column restrictions: TYPO3 Core on v14, EXT:content_defender on v13
 - Frontend rendering with `ContainerProcessor`, or `ContentAreaProcessor` on TYPO3 v14+
 - Console commands to check and repair container data
 
