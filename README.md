@@ -2,6 +2,9 @@
 
 # EXT:container - A TYPO3 Extension for creating nested content elements
 
+> 📖 **Full documentation with screenshots and changelog:**
+> [b13.com/typo3-extensions/container/documentation](https://b13.com/typo3-extensions/container/documentation?utm_source=readme&utm_medium=referral&utm_campaign=container)
+
 Container adds nested content elements ("containers" or "grids") to TYPO3. Each container is its own content type with its own columns, registered with one PHP call and rendered with Fluid. There are no predefined containers: you build exactly the grids your project needs.
 
 - Supports multilanguage (connected and free mode) and workspaces
@@ -40,17 +43,21 @@ Then add TypoScript and a Fluid template for the frontend. A complete example: [
 
 ## Documentation
 
-The full documentation is in [`Documentation/`](Documentation/Index.md) and on [b13.com](https://b13.com/typo3-extensions/container/documentation?utm_source=container&utm_medium=readme):
+The full documentation is in [`Documentation/`](Documentation/Index.md) and on [b13.com](https://b13.com/typo3-extensions/container/documentation?utm_source=readme&utm_medium=referral&utm_campaign=container):
 registration and configuration reference, frontend rendering, PSR-14 events, migration from other grid extensions and console commands.
+
+Release notes are in [CHANGELOG.md](CHANGELOG.md).
 
 ## Credits
 
 Container was created by Achim Fritz and is maintained by
-[b13 GmbH](https://b13.com/?utm_source=container&utm_medium=readme), Stuttgart, Germany.
+[b13 GmbH](https://b13.com/?utm_source=readme&utm_medium=referral&utm_campaign=container), Stuttgart, Germany.
 
-Find examples, use cases, and best practices in our [container blog series on b13.com](https://b13.com/knowledge/flexible-containers-and-grids-for-typo3?utm_source=container&utm_medium=readme).
+Find examples, use cases, and best practices in our [container blog series on b13.com](https://b13.com/knowledge/flexible-containers-and-grids-for-typo3?utm_source=readme&utm_medium=referral&utm_campaign=container).
 
-[Find more TYPO3 extensions we have developed](https://b13.com/typo3-extensions?utm_source=container&utm_medium=readme)
+Read the [full documentation on b13.com](https://b13.com/typo3-extensions/container/documentation?utm_source=readme&utm_medium=referral&utm_campaign=container).
+
+[Find more TYPO3 extensions we have developed](https://b13.com/typo3-extensions?utm_source=readme&utm_medium=referral&utm_campaign=container)
 that help us deliver value in client projects. As part of our work, we focus on
 testing and best practices to ensure long-term performance, reliability, and
 results in all our code.
